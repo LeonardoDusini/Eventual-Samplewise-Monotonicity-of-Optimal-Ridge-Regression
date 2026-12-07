@@ -13,9 +13,6 @@ lean/                      Lean 4 / Mathlib formalization of the appendix
 figures/
   paper/                   PGFPlots sources for the paper's figures
     data/                  the CSV tables they plot, with manifests
-  monotone_tails_v6/
-    code/                  Python code that generates the figures
-    figures/               the generated PNGs, cached data, parameters
 ```
 
 ## Lean
@@ -35,14 +32,3 @@ paper-to-Lean correspondence.
 The `.tex` files in `figures/paper/` use paths of the form `figures/data/...`.
 To compile them, place the folder in the paper project as `figures/` and
 `\input{figures/<name>}` it.
-
-To regenerate the PNGs:
-
-```
-cd figures/monotone_tails_v6/code
-python3 -u plot_case_figures.py        # full run
-python3 plot_case_figures.py --replot  # redraw from figures/case_figures.npz
-```
-
-See [figures/monotone_tails_v6/README.md](figures/monotone_tails_v6/README.md)
-and `figures/PARAMETERS.md` there for settings.
