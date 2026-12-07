@@ -1,0 +1,84 @@
+\begin{figure}[!htb]
+\centering
+\begingroup
+% Draw lines only over dense windows; isolated tuning sizes are points.
+\pgfplotsset{
+ stress ordinary/.style={blue!75!black,solid,mark=*},
+ stress covariance/.style={orange!85!black,dashed,mark=square*},
+ stress diagonal/.style={teal!70!black,dashdotted,mark=triangle*},
+ stress dropout/.style={violet!80!black,dotted,mark=diamond*},
+}
+% Arguments: file stem, lower and upper size, dropout lower size, style.
+\newcommand{\StressBlock}[5]{%
+ \addplot[stress ordinary,#5,restrict expr to domain={rawx}{#2:#3}]
+   table[x=n,y=ordinary,col sep=comma]{figures/data/#1.csv};
+ \addplot[stress covariance,#5,restrict expr to domain={rawx}{#2:#3}]
+   table[x=n,y=covariance,col sep=comma]{figures/data/#1.csv};
+ \addplot[stress diagonal,#5,restrict expr to domain={rawx}{#2:#3}]
+   table[x=n,y=population_diagonal,col sep=comma]{figures/data/#1.csv};
+ \addplot[stress dropout,#5,restrict expr to domain={rawx}{#4:#3}]
+   table[x=n,y=dropout,col sep=comma]{figures/data/#1.csv};
+}
+\newcommand{\StressLimit}[1]{%
+ \addplot[gray!75,densely dashed,thin,no marks]
+   coordinates {(2,1) (#1,1)};}
+\begin{tikzpicture}
+\begin{groupplot}[
+ group style={group size=2 by 2,horizontal sep=1.55cm,vertical sep=1.6cm},
+ scale only axis,width=0.365\textwidth,height=0.16\textwidth,
+ tick label style={font=\scriptsize},label style={font=\footnotesize},
+ title style={font=\small},grid=major,grid style={gray!16},
+ every axis plot/.append style={line width=0.8pt,mark size=1.6pt},
+ unbounded coords=discard,filter discard warning=false,
+ xmin=1.9,
+]
+\nextgroupplot[title={Highest-variance signal direction},
+ xlabel={Sample size \(n\)},ylabel={\(\widehat\lambda_n/\lambda_\infty\)},
+ xmode=log,log basis x=10,log ticks with fixed point,xmax=1200,
+ xtick={2,10,100,1000},xticklabels={2,10,100,1000},
+ ymode=log,log basis y=10,ymin=0.00025,ymax=2,
+ ytick={0.001,0.01,0.1,1},yticklabels={0.001,0.01,0.1,1}]
+\StressLimit{1000}
+\StressBlock{tuning-ill-high}{2}{140}{5}{mark repeat=16}
+\StressBlock{tuning-ill-high}{141}{1000}{141}{only marks}
+
+\nextgroupplot[title={Weak signal},xlabel={Sample size \(n\)},
+ xmode=log,log basis x=10,log ticks with fixed point,xmax=1400,
+ xtick={2,10,100,1200},xticklabels={2,10,100,1200},
+ ymin=0.65,ymax=1.85,ytick={0.75,1,1.25,1.5,1.75}]
+\StressLimit{1200}
+\StressBlock{tuning-weak}{2}{160}{5}{mark repeat=16}
+\StressBlock{tuning-weak}{161}{1200}{161}{only marks}
+
+\nextgroupplot[xlabel={Pair start \(n\)},ylabel={\(n^2\widehat\Delta_n/(\sigma^2d)\)},
+ xmin=0,xmax=143,xtick={2,40,80,139},ymin=-0.035,ymax=1.09,
+ ytick={0,0.25,0.5,0.75,1},legend style={at={(1.14,-0.50)},
+ anchor=north,legend columns=4,draw=none,font=\footnotesize,
+ /tikz/every even column/.append style={column sep=0.18cm}}]
+\addlegendimage{stress ordinary}\addlegendentry{Ordinary ridge}
+\addlegendimage{stress covariance}\addlegendentry{Covariance-aware}
+\addlegendimage{stress diagonal}\addlegendentry{Population diagonal}
+\addlegendimage{stress dropout}\addlegendentry{Empirical dropout}
+\StressLimit{139}
+\StressBlock{gap-ill-high}{2}{139}{5}{mark repeat=14}
+
+\nextgroupplot[xlabel={Pair start \(n\)},xmin=0,xmax=163,
+ xtick={2,40,80,120,159},ymin=-0.035,ymax=1.09,ytick={0,0.25,0.5,0.75,1}]
+\StressLimit{159}
+\StressBlock{gap-weak}{2}{159}{5}{mark repeat=14}
+\end{groupplot}
+\end{tikzpicture}
+\endgroup
+\caption{\textbf{Tuning and the gain from one more observation.}
+Top: selected penalty divided by its limiting value (logarithmic
+vertical scale on the left). Isolated markers denote additional
+sample sizes beyond the dense window.
+Bottom: estimated improvement from \(n\) to \(n+1\) divided by
+\(\sigma^2d/n^2\). The dashed horizontal reference is one in both rows.
+Only consecutive sizes contribute to the bottom row; dropout starts at
+\(n=5\). The nominal lower bounds for the improvements (not shown)
+are conditional on the selected penalties.}
+% Both historical figure labels now point to this single display.
+\label{fig:tuning-convergence}
+\label{fig:gap-convergence}
+\end{figure}

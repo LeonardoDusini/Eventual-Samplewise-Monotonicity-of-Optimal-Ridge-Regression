@@ -1,0 +1,317 @@
+{
+  "caveat": "numerical oracle approximations; displayed uncertainty excludes tuning-estimation error; no extrapolation of gaps beyond consecutive source sizes",
+  "curves": {
+    "ill_conditioned_high_direction_d5/covariance_aware": {
+      "curve_points": 144,
+      "dimension": 5,
+      "gap_points": 138,
+      "lambda_limit": 5.000000000000022,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1000,
+      "n_min": 2,
+      "normalizing_scale": 5.0,
+      "sigma2": 1.0
+    },
+    "ill_conditioned_high_direction_d5/dropout": {
+      "curve_points": 144,
+      "dimension": 5,
+      "gap_points": 138,
+      "lambda_limit": 29.296326793747106,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1000,
+      "n_min": 2,
+      "normalizing_scale": 5.0,
+      "sigma2": 1.0
+    },
+    "ill_conditioned_high_direction_d5/ordinary_ridge": {
+      "curve_points": 144,
+      "dimension": 5,
+      "gap_points": 138,
+      "lambda_limit": 152800.000000005,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1000,
+      "n_min": 2,
+      "normalizing_scale": 5.0,
+      "sigma2": 1.0
+    },
+    "ill_conditioned_high_direction_d5/population_diagonal": {
+      "curve_points": 144,
+      "dimension": 5,
+      "gap_points": 138,
+      "lambda_limit": 29.296326793747106,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1000,
+      "n_min": 2,
+      "normalizing_scale": 5.0,
+      "sigma2": 1.0
+    },
+    "ill_conditioned_low_direction_d5/covariance_aware": {
+      "curve_points": 135,
+      "dimension": 5,
+      "gap_points": 129,
+      "lambda_limit": 4.999999999999843,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1000,
+      "n_min": 11,
+      "normalizing_scale": 5.0,
+      "sigma2": 1.0
+    },
+    "ill_conditioned_low_direction_d5/dropout": {
+      "curve_points": 135,
+      "dimension": 5,
+      "gap_points": 129,
+      "lambda_limit": 0.004476104567089791,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1000,
+      "n_min": 11,
+      "normalizing_scale": 5.0,
+      "sigma2": 1.0
+    },
+    "ill_conditioned_low_direction_d5/ordinary_ridge": {
+      "curve_points": 135,
+      "dimension": 5,
+      "gap_points": 129,
+      "lambda_limit": 0.02444799999999939,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1000,
+      "n_min": 11,
+      "normalizing_scale": 5.0,
+      "sigma2": 1.0
+    },
+    "ill_conditioned_low_direction_d5/population_diagonal": {
+      "curve_points": 135,
+      "dimension": 5,
+      "gap_points": 129,
+      "lambda_limit": 0.004476104567089791,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1000,
+      "n_min": 11,
+      "normalizing_scale": 5.0,
+      "sigma2": 1.0
+    },
+    "isotropic_d8/covariance_aware": {
+      "curve_points": 104,
+      "dimension": 8,
+      "gap_points": 97,
+      "lambda_limit": 7.999999999999998,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 800,
+      "n_min": 3,
+      "normalizing_scale": 8.0,
+      "sigma2": 1.0
+    },
+    "isotropic_d8/dropout": {
+      "curve_points": 104,
+      "dimension": 8,
+      "gap_points": 97,
+      "lambda_limit": 7.999999999999998,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 800,
+      "n_min": 3,
+      "normalizing_scale": 8.0,
+      "sigma2": 1.0
+    },
+    "isotropic_d8/ordinary_ridge": {
+      "curve_points": 104,
+      "dimension": 8,
+      "gap_points": 97,
+      "lambda_limit": 7.999999999999998,
+      "max_isotropic_oracle_relative_error": 0.013956365323685382,
+      "n_max": 800,
+      "n_min": 3,
+      "normalizing_scale": 8.0,
+      "sigma2": 1.0
+    },
+    "isotropic_d8/population_diagonal": {
+      "curve_points": 104,
+      "dimension": 8,
+      "gap_points": 97,
+      "lambda_limit": 7.999999999999998,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 800,
+      "n_min": 3,
+      "normalizing_scale": 8.0,
+      "sigma2": 1.0
+    },
+    "moderate_anisotropy_d3/covariance_aware": {
+      "curve_points": 85,
+      "dimension": 3,
+      "gap_points": 78,
+      "lambda_limit": 1.4342629482071707,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 800,
+      "n_min": 2,
+      "normalizing_scale": 3.5999999999999996,
+      "sigma2": 1.2
+    },
+    "moderate_anisotropy_d3/dropout": {
+      "curve_points": 85,
+      "dimension": 3,
+      "gap_points": 78,
+      "lambda_limit": 1.3625666771258236,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 800,
+      "n_min": 2,
+      "normalizing_scale": 3.5999999999999996,
+      "sigma2": 1.2
+    },
+    "moderate_anisotropy_d3/ordinary_ridge": {
+      "curve_points": 85,
+      "dimension": 3,
+      "gap_points": 78,
+      "lambda_limit": 2.097378277153558,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 800,
+      "n_min": 2,
+      "normalizing_scale": 3.5999999999999996,
+      "sigma2": 1.2
+    },
+    "moderate_anisotropy_d3/population_diagonal": {
+      "curve_points": 85,
+      "dimension": 3,
+      "gap_points": 78,
+      "lambda_limit": 1.3625666771258236,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 800,
+      "n_min": 2,
+      "normalizing_scale": 3.5999999999999996,
+      "sigma2": 1.2
+    },
+    "toeplitz_rho_09_d8/covariance_aware": {
+      "curve_points": 163,
+      "dimension": 8,
+      "gap_points": 157,
+      "lambda_limit": 8.000000000000016,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1200,
+      "n_min": 3,
+      "normalizing_scale": 8.0,
+      "sigma2": 1.0
+    },
+    "toeplitz_rho_09_d8/dropout": {
+      "curve_points": 163,
+      "dimension": 8,
+      "gap_points": 157,
+      "lambda_limit": 0.3561150185388839,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1200,
+      "n_min": 3,
+      "normalizing_scale": 8.0,
+      "sigma2": 1.0
+    },
+    "toeplitz_rho_09_d8/ordinary_ridge": {
+      "curve_points": 163,
+      "dimension": 8,
+      "gap_points": 157,
+      "lambda_limit": 0.3561150185388839,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1200,
+      "n_min": 3,
+      "normalizing_scale": 8.0,
+      "sigma2": 1.0
+    },
+    "toeplitz_rho_09_d8/population_diagonal": {
+      "curve_points": 163,
+      "dimension": 8,
+      "gap_points": 157,
+      "lambda_limit": 0.3561150185388839,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1200,
+      "n_min": 3,
+      "normalizing_scale": 8.0,
+      "sigma2": 1.0
+    },
+    "weak_signal_moderate_d3/covariance_aware": {
+      "curve_points": 164,
+      "dimension": 3,
+      "gap_points": 158,
+      "lambda_limit": 71.99999999999999,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1200,
+      "n_min": 2,
+      "normalizing_scale": 3.5999999999999996,
+      "sigma2": 1.2
+    },
+    "weak_signal_moderate_d3/dropout": {
+      "curve_points": 164,
+      "dimension": 3,
+      "gap_points": 158,
+      "lambda_limit": 68.40084719171634,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1200,
+      "n_min": 2,
+      "normalizing_scale": 3.5999999999999996,
+      "sigma2": 1.2
+    },
+    "weak_signal_moderate_d3/ordinary_ridge": {
+      "curve_points": 164,
+      "dimension": 3,
+      "gap_points": 158,
+      "lambda_limit": 105.2883895131086,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1200,
+      "n_min": 2,
+      "normalizing_scale": 3.5999999999999996,
+      "sigma2": 1.2
+    },
+    "weak_signal_moderate_d3/population_diagonal": {
+      "curve_points": 164,
+      "dimension": 3,
+      "gap_points": 158,
+      "lambda_limit": 68.40084719171634,
+      "max_isotropic_oracle_relative_error": null,
+      "n_max": 1200,
+      "n_min": 2,
+      "normalizing_scale": 3.5999999999999996,
+      "sigma2": 1.2
+    }
+  },
+  "generator": "experiments/make_storyline_figures.py",
+  "generator_sha256": "acaa07d294ae72c293a4367221f1f2069a1b49185e570de0cbd6127b97816889",
+  "illustrative_selection": {
+    "isotropic": "isotropic_d8",
+    "moderate": "moderate_anisotropy_d3",
+    "toeplitz": "toeplitz_rho_09_d8"
+  },
+  "output_hashes": {
+    "story-dropout-isotropic-curve.csv": "4cbaad89e9cd3a89f20dd97142fe4022a8035ff2818f85d6ede6029046030a46",
+    "story-dropout-isotropic-gap.csv": "6b9f656b9407ad7678a1b0b70467b2277ccbeb209d98b574fec00c97d89a6f14",
+    "story-dropout-moderate-curve.csv": "f4058b57fc9ad3e741b35ef75f0b457f30fbbffa4faae2dbfb41b68120322283",
+    "story-dropout-moderate-gap.csv": "fd17e014dd1efff5d6541a27a4be8b4cda68fe92a83c3808750b72fc6cb4f42e",
+    "story-dropout-toeplitz-curve.csv": "e3a58310f2bf007b8a616a5f5b37e4d264f69d8a1108f45d9f5806fe15b71b88",
+    "story-dropout-toeplitz-gap.csv": "ef0842953f9c2546b958a32fd6df08d631d29ed8b097f35e49f53983eaf1ad50",
+    "story-generalized-covariance_aware-curve.csv": "702ce4e614fbf15df807df576a73b611c791273feb1b611c226b28a316582271",
+    "story-generalized-covariance_aware-gap.csv": "2a9a1715d4aca955b2c984578c4b85c2eeca030c04f3a10e5f1c4cb643f4f9e9",
+    "story-generalized-ordinary_ridge-curve.csv": "e1ca68211da8be3294ff01a959b873417795f6c08f41cbd5cfd31271aca2cdd1",
+    "story-generalized-ordinary_ridge-gap.csv": "696932c2e256d9dfe32f0fbc0f81f01251d27547adaeecb38fb4f51d90465118",
+    "story-generalized-population_diagonal-curve.csv": "8074204c4850b4db2ccd3e13e4a5996dcda46f7c95e9c19e50280f702cdfc0d5",
+    "story-generalized-population_diagonal-gap.csv": "6a832266f89df940ab20377f086ba5485c3c64585fc6496e9b52969df159bb9f",
+    "story-ordinary-isotropic-curve.csv": "b92c0418fff7478d0f39004867d4a10c5b22145343fc59017ef7cbfd968885ce",
+    "story-ordinary-isotropic-gap.csv": "9d3975fec7ee3e56ffa1555f6be5282c3d8302c1176db86232904a1e35327b8d",
+    "story-ordinary-moderate-curve.csv": "e1ca68211da8be3294ff01a959b873417795f6c08f41cbd5cfd31271aca2cdd1",
+    "story-ordinary-moderate-gap.csv": "696932c2e256d9dfe32f0fbc0f81f01251d27547adaeecb38fb4f51d90465118",
+    "story-ordinary-toeplitz-curve.csv": "057e6ddc15e918167833a6b2de3e29bdc18cd1829f085eaf512633091fd2ad4d",
+    "story-ordinary-toeplitz-gap.csv": "6835259249cf6e9bf4c3f32d4a4cc80f5fcdc3d7ce00d6a369bb7506210e572e"
+  },
+  "seeds": {
+    "evaluation": 202607270,
+    "tuning": 202607260
+  },
+  "selection_reason": "isotropic control, moderate anisotropy, strong Toeplitz correlation; not an onset search",
+  "simulation_settings": {
+    "batch_size": 500,
+    "evaluation_replicates": 50000,
+    "optimizer_iterations": 32,
+    "tuning_replicates": 5000
+  },
+  "source_directory": "experiments/results/full_final",
+  "source_hashes": {
+    "adjacent_gaps.csv": "716fa7e9572f66478c9a0ae0d4c0d5ede3faf3ac1f13c3b23aaac8946f3177f0",
+    "adjacent_gaps_with_bands.csv": "6cfde7153e5239e4e618d80ddeec3f2e11e23808ddbb5c1596a54155bb5cf4dd",
+    "learning_curves.csv": "61ad0777278cbd068422ec7f0fc6e11364c3e6ad389c0508c885ef00eccfe3ed",
+    "metadata.json": "7d72a7e412077b471415b050d21769494b69c5835f90880b9bfc4a8356f791bd",
+    "summary_audit.json": "24f9a63a87705479c16b00a37d07c0dfb4689cab95fe1220e3bc214d96e90632",
+    "tuning.csv": "1210c7d7bd28bb6ebc4e9f931f2e47921aad516f80c064bc07df7a8bbfa5cd94"
+  },
+  "validation": "all 24 curves: source hashes, original-coordinate limits, cross-table identities, endpoints, paired gaps, SEs, simultaneous bands, dropout parametrization; exact isotropic oracle benchmark"
+}

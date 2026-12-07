@@ -1,0 +1,55 @@
+% Shared source-native plot; data and transformations are audited by
+% experiments/make_storyline_figures.py (see data/storyline-manifest.json).
+% Arguments: three data prefixes, three legend labels, tuning column,
+% tuning-axis label, maximum sample size for the level/tuning panels.
+\pgfplotsset{storyline tuning/.style={},storyline domain/.style={}}
+\newcommand{\StorylinePanels}[9]{%
+\begin{tikzpicture}
+\begin{groupplot}[
+ group style={group size=3 by 1,horizontal sep=1.45cm},
+ scale only axis,width=0.23\textwidth,height=0.21\textwidth,
+ xmode=log,ymode=log,xmin=2,xmax=#9,
+ log ticks with fixed point,
+ grid=major,grid style={gray!15},
+ tick label style={font=\scriptsize},
+ label style={font=\footnotesize},title style={font=\small},
+ xlabel={\(n\)},
+ every axis plot/.append style={line width=0.9pt,mark=none},
+ storyline domain,
+]
+\nextgroupplot[title={(a) Risk at selected tuning},
+ ylabel={\(\widehat r_n/(\sigma^2d)\)},
+ legend style={at={(1.88,-0.32)},anchor=north,legend columns=4,
+ font=\scriptsize,draw=none,/tikz/every even column/.append style={column sep=0.20cm}}]
+\addplot[blue!75!black] table[x=n,y=risk,col sep=comma]{figures/data/story-#1-curve.csv};
+\addlegendentry{#4}
+\addplot[orange!85!black,dashed] table[x=n,y=risk,col sep=comma]{figures/data/story-#2-curve.csv};
+\addlegendentry{#5}
+\addplot[teal!70!black,dashdotted] table[x=n,y=risk,col sep=comma]{figures/data/story-#3-curve.csv};
+\addlegendentry{#6}
+\addplot[black!55,densely dotted,x filter/.code={},
+ domain=\pgfkeysvalueof{/pgfplots/xmin}:#9,samples=40] {1/x};
+\addlegendentry{Asymptotic law}
+\nextgroupplot[title={(b) Adjacent improvement},xmax=160,
+ ylabel style={at={(axis description cs:-0.31,0.5)},anchor=center},
+ ylabel={\(\widehat\Delta_n/(\sigma^2d)\)}]
+\addplot[blue!75!black] table[x=n,y=gap,col sep=comma]{figures/data/story-#1-gap.csv};
+\addplot[orange!85!black,dashed] table[x=n,y=gap,col sep=comma]{figures/data/story-#2-gap.csv};
+\addplot[teal!70!black,dashdotted] table[x=n,y=gap,col sep=comma]{figures/data/story-#3-gap.csv};
+\addplot[black!55,densely dotted,x filter/.code={},
+ domain=\pgfkeysvalueof{/pgfplots/xmin}:160,samples=40] {1/(x*x)};
+\addplot[blue!75!black,dotted,line width=0.35pt]
+ table[x=n,y=lower,col sep=comma]{figures/data/story-#1-gap.csv};
+\addplot[orange!85!black,dotted,line width=0.35pt]
+ table[x=n,y=lower,col sep=comma]{figures/data/story-#2-gap.csv};
+\addplot[teal!70!black,dotted,line width=0.35pt]
+ table[x=n,y=lower,col sep=comma]{figures/data/story-#3-gap.csv};
+\nextgroupplot[storyline tuning,title={(c) Selected tuning},ylabel={#8}]
+\addplot[blue!75!black] table[x=n,y=#7,col sep=comma]{figures/data/story-#1-curve.csv};
+\addplot[orange!85!black,dashed] table[x=n,y=#7,col sep=comma]{figures/data/story-#2-curve.csv};
+\addplot[teal!70!black,dashdotted] table[x=n,y=#7,col sep=comma]{figures/data/story-#3-curve.csv};
+\addplot[black!55,densely dotted,x filter/.code={},
+ domain=\pgfkeysvalueof{/pgfplots/xmin}:#9,samples=2] {1};
+\end{groupplot}
+\end{tikzpicture}%
+}

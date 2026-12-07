@@ -1,0 +1,26 @@
+{
+  "methods": [
+    "ordinary_ridge",
+    "covariance_aware",
+    "population_diagonal",
+    "dropout"
+  ],
+  "output_hashes": {
+    "gap-ill-high.csv": "55aa1facabaae6679ab74399844e05758a61db15794b5ddba390fdf6aa1a84ce",
+    "gap-moderate.csv": "3fe7f087ca7ca6c85987d3175fedda4d7c242b3f0a9f56c78452446a9ecd43f3",
+    "gap-weak.csv": "f28bc7ee0b12cd2be0f6aea47d37566abb58b4e6b59f6bcde0ebc58ee4c5bf02",
+    "tuning-ill-high.csv": "2e62146fb55848dfcfacea9fe638d4ac0de5c4db1932734b3f4aaefa724ef497",
+    "tuning-moderate.csv": "29fe8bbe6405679ef6647f680bc9cc83adf2ca5dddf387dda2525fcfd47e18f6",
+    "tuning-weak.csv": "b6069bcf52a3aa6213cc8fcc5a3a1adec9c83ae4513513693406cef283d8a37e"
+  },
+  "scenarios": {
+    "ill-high": "ill_conditioned_high_direction_d5",
+    "moderate": "moderate_anisotropy_d3",
+    "weak": "weak_signal_moderate_d3"
+  },
+  "source_directory": "C:\\Users\\pp\\Dropbox\\projects\\optimal-ridge-monotonicity\\experiments\\results\\full_final",
+  "source_hashes": {
+    "adjacent_gaps_with_bands.csv": "6cfde7153e5239e4e618d80ddeec3f2e11e23808ddbb5c1596a54155bb5cf4dd",
+    "tuning.csv": "1210c7d7bd28bb6ebc4e9f931f2e47921aad516f80c064bc07df7a8bbfa5cd94"
+  }
+}
